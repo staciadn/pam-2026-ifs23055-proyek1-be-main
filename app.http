@@ -2,7 +2,7 @@
 ### @base = http://localhost:8000
 
 
-@BaseUrl = https://pam-2026-ifs23055-proyek1-be.stacia.fun:8080
+@BaseUrl = https://pam-2026-ifs23055-proyek1-be-main.stacia.fun:8080
 @authToken = YOUR_AUTH_TOKEN_HERE
 @refreshToken = YOUR_REFRESH_TOKEN_HERE
 @songId = YOUR_SONG_ID_HERE
