@@ -1,0 +1,8 @@
+{
+  "name": "pam-2026-ifs23055-proyek1-be",
+  "version": "1.0.0",
+  "description": "Backend API Rekomendasi Musik",
+  "scripts": {
+    "start": "./gradlew run"
+  }
+}

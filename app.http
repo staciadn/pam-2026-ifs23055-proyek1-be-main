@@ -1,0 +1,134 @@
+### Base URL
+### @base = http://localhost:8000
+
+
+@BaseUrl = https://pam-2026-ifs23055-proyek1-be.stacia.fun:8080
+@authToken = YOUR_AUTH_TOKEN_HERE
+@refreshToken = YOUR_REFRESH_TOKEN_HERE
+@songId = YOUR_SONG_ID_HERE
+
+### ============ AUTH ============
+
+### Register
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "username": "testuser",
+  "password": "password123"
+}
+
+### Login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "password123"
+}
+
+### Refresh Token
+POST {{base}}/auth/refresh-token
+Content-Type: application/json
+
+{
+  "authToken": "{{authToken}}",
+  "refreshToken": "{{refreshToken}}"
+}
+
+### Logout
+POST {{base}}/auth/logout
+Content-Type: application/json
+
+{
+  "authToken": "{{authToken}}"
+}
+
+### ============ USER ============
+
+### Get Profile
+GET {{base}}/users/me
+Authorization: Bearer {{authToken}}
+
+### Update Profile
+PUT {{base}}/users/me
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Updated Name",
+  "username": "updateduser"
+}
+
+### Change Password
+PUT {{base}}/users/me/password
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "password": "password123",
+  "newPassword": "newpassword456"
+}
+
+### ============ SONGS ============
+
+### Get All Songs
+GET {{base}}/songs
+Authorization: Bearer {{authToken}}
+
+### Get Songs with Search
+GET {{base}}/songs?search=bohemian&page=1&perPage=10
+Authorization: Bearer {{authToken}}
+
+### Get Songs by Genre
+GET {{base}}/songs?genre=Rock
+Authorization: Bearer {{authToken}}
+
+### Get Songs with Min Rating
+GET {{base}}/songs?minRating=8.0
+Authorization: Bearer {{authToken}}
+
+### Get Song Stats
+GET {{base}}/songs/stats
+Authorization: Bearer {{authToken}}
+
+### Add Song
+POST {{base}}/songs
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "title": "Bohemian Rhapsody",
+  "artist": "Queen",
+  "album": "A Night at the Opera",
+  "genre": "Rock",
+  "duration": 354,
+  "releaseYear": 1975,
+  "rating": 9.5,
+  "description": "Masterpiece rock opera oleh Queen"
+}
+
+### Get Song by ID
+GET {{base}}/songs/{{songId}}
+Authorization: Bearer {{authToken}}
+
+### Update Song
+PUT {{base}}/songs/{{songId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "title": "Bohemian Rhapsody (Updated)",
+  "artist": "Queen",
+  "album": "A Night at the Opera",
+  "genre": "Rock",
+  "duration": 354,
+  "releaseYear": 1975,
+  "rating": 9.8,
+  "description": "Lagu terbaik Queen sepanjang masa"
+}
+
+### Delete Song
+DELETE {{base}}/songs/{{songId}}
+Authorization: Bearer {{authToken}}
